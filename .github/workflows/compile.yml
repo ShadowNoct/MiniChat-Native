@@ -1,12 +1,19 @@
 name: Native compile check
 on:
   push:
+    paths:
+      - 'App/**'
+      - 'Overlay/**'
+      - '.github/workflows/compile.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: native-compile-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   compile:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
