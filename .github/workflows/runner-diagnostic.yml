@@ -1,0 +1,14 @@
+name: Runner diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/runner-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo 'Hosted Linux runner available'
