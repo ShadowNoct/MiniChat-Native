@@ -25,4 +25,4 @@ jobs:
       - name: Typecheck against iPhone SDK
         run: |
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-          xcrun --sdk iphoneos swiftc -swift-version 5 -target arm64-apple-ios18.0 -sdk "$SDK" -typecheck App/*.swift Overlay/*.swift
+          xcrun --sdk iphoneos swiftc -swift-version 5 -target arm64-apple-ios18.0 -sdk "$SDK" -typecheck App/*.swift Overlay/*.swift Overlay/ChatRenderer/*.swift Overlay/WindowHost/*.swift
