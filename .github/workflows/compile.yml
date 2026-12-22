@@ -16,6 +16,11 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 10
     steps:
+      - name: Verify runner and SDK
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
       - uses: actions/checkout@v4
       - name: Typecheck against iPhone SDK
         run: |
