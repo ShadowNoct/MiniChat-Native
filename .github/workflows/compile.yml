@@ -1,0 +1,16 @@
+name: Native compile check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Typecheck against iPhone SDK
+        run: |
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun --sdk iphoneos swiftc -swift-version 5 -target arm64-apple-ios18.0 -sdk "$SDK" -typecheck App/*.swift Overlay/*.swift
